@@ -33,12 +33,12 @@ graph.add_conditional_edges('analyze', question_route, {
 graph.add_edge('question', 'analyze')
 graph.add_edge('draft', 'approval')
 graph.add_conditional_edges('approval', approval_route, {
-    True : END,
+    True : 'sent',
     False : 'feedback',
     'else' : 'approval'
 })
-graph.add_edge('feedback', END)
-# graph.add_edge('redraft', 'approval')
-# graph.add_edge('draft', END)
+graph.add_edge('feedback', 'redraft')
+graph.add_edge('redraft', 'approval')
+graph.add_edge('sent', END)
 
 final_graph = graph.compile(checkpointer=InMemorySaver())
